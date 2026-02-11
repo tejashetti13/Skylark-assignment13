@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Skylark BI Agent</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            width: 700px;
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.4);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 75%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            margin-right: 10px;
+        }
+
+        button {
+            padding: 12px 18px;
+            border-radius: 8px;
+            border: none;
+            background: #3b82f6;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #2563eb;
+        }
+
+        pre {
+            margin-top: 20px;
+            background: #0f172a;
+            padding: 15px;
+            border-radius: 8px;
+            min-height: 120px;
+            white-space: pre-wrap;
+        }
+
+        .footer {
+            margin-top: 15px;
+            font-size: 12px;
+            color: #94a3b8;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🚀 Skylark Business Intelligence Agent</h2>
+
+    <div>
+        <input type="text" id="question" placeholder="Ask something like: How is mining pipeline this quarter?">
+        <button onclick="ask()">Ask</button>
+    </div>
+
+    <pre id="answer">Your answer will appear here...</pre>
+
+    <div class="footer">
+        Connected to live monday.com data • AI powered insights
+    </div>
+</div>
+
+<script>
+    async function ask() {
+        const question = document.getElementById("question").value;
+        const answerBox = document.getElementById("answer");
+
+        answerBox.textContent = "Thinking...";
+
+        const response = await fetch("/ask", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({question: question})
+        });
+
+        const data = await response.json();
+
+        answerBox.textContent = data.answer;
+    }
+</script>
+
+</body>
+</html>
